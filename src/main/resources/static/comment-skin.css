@@ -98,3 +98,224 @@ html.dark comment-next {
     --cc-pin-ink: rgb(0 0 0 / .72);
     --cc-shadow-panel: 0 12px 32px rgb(0 0 0 / .5), 0 2px 6px rgb(0 0 0 / .3);
 }
+
+/* Feedback for the author self-retract action. The toast lives on the page, not
+   inside the widget shadow root, so it uses the theme tokens directly. */
+#cc-skin-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 2147483000;
+    box-sizing: border-box;
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border: 1px solid var(--line-divider, rgb(0 0 0 / .08));
+    border-radius: 999px;
+    background: var(--card-bg, #fff);
+    color: var(--deep-text, #27313f);
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: 0 10px 30px rgb(0 0 0 / .16), 0 2px 6px rgb(0 0 0 / .08);
+    opacity: 0;
+    transform: translate(-50%, 10px);
+    transition: opacity .18s ease, transform .18s ease;
+    pointer-events: none;
+}
+
+#cc-skin-toast[data-visible="true"] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Report dialog: compact layout. The stock dialog is 30rem wide with six
+   two-line reason cards, a six-line textarea and generous spacing. The same
+   content is folded together here: a narrower card, three-column reason chips
+   (descriptions move to the chip tooltip), a compact textarea and smaller
+   actions. On phones the card stays inside the viewport and scrolls. */
+body dialog.comment-next-report-dialog-shell {
+    width: min(22rem, calc(100vw - 1.5rem)) !important;
+    max-height: calc(100vh - 24px) !important;
+    max-height: calc(100dvh - 24px) !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-dialog {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: .75rem !important;
+    border-radius: 12px !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-dialog-header {
+    margin-bottom: .5rem !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-dialog-header h3 {
+    font-size: .9375rem !important;
+    line-height: 1.25 !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-dialog-header p {
+    margin-top: .125rem !important;
+    font-size: .6875rem !important;
+    line-height: 1.3 !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-dialog-close {
+    width: 1.75rem !important;
+    height: 1.75rem !important;
+    border-radius: .375rem !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-reasons {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: .25rem !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-reason {
+    position: relative;
+    min-width: 0;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    padding: .4rem .25rem !important;
+    border-radius: .375rem !important;
+    text-align: center !important;
+}
+
+/* Keep the radio focusable for keyboard users without spending a column on it. */
+body dialog.comment-next-report-dialog-shell .comment-next-report-reason input[type="radio"] {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+body dialog.comment-next-report-dialog-shell
+    .comment-next-report-reason:has(input[type="radio"]:focus-visible) {
+    outline: 2px solid var(--comment-next-primary-color, rgb(59, 130, 246));
+    outline-offset: 1px;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-reason span {
+    display: block !important;
+    width: 100% !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-reason strong {
+    font-size: .75rem !important;
+    font-weight: 650 !important;
+    line-height: 1.2 !important;
+}
+
+/* The descriptions move to the chip's title attribute (set by the skin script). */
+body dialog.comment-next-report-dialog-shell .comment-next-report-reason small {
+    display: none !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-description {
+    margin-top: .5rem !important;
+    gap: .1875rem !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-description span {
+    font-size: .6875rem !important;
+    line-height: 1.2 !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-description textarea {
+    min-height: 3.25rem !important;
+    height: 3.25rem !important;
+    padding: .375rem .5rem !important;
+    border-radius: .375rem !important;
+    font-size: .8125rem !important;
+    line-height: 1.4 !important;
+    resize: none !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-dialog-meta {
+    margin-top: .25rem !important;
+    min-height: 1rem !important;
+    font-size: .6875rem !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-dialog-actions {
+    margin-top: .5rem !important;
+    gap: .375rem !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-dialog-actions button {
+    height: 1.875rem !important;
+    padding: 0 .75rem !important;
+    border-radius: .375rem !important;
+    font-size: .8125rem !important;
+}
+
+/* The dialog is portaled to <body>, so it sits outside the widget and never
+   inherits the --comment-next-* tokens declared on comment-widget. The cancel
+   action asks for --comment-next-border-color and fell through to the UA
+   ButtonBorder colour, which reads as a black outline against the white card.
+   Re-declare the few tokens the dialog needs and pin the cancel border to the
+   theme hairline. */
+body dialog.comment-next-report-dialog-shell {
+    --comment-next-border-color: var(--line-divider, rgb(0 0 0 / .1));
+    --comment-next-border-subtle-color: var(--line-divider, rgb(0 0 0 / .08));
+    --comment-next-text-color: var(--deep-text, #27313f);
+    --comment-next-muted-color: color-mix(in oklab, var(--deep-text, #27313f) 55%, transparent);
+    --comment-next-muted-bg-color: color-mix(in oklab, var(--deep-text, #27313f) 6%, transparent);
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-dialog-cancel {
+    border-color: var(--line-divider, rgb(0 0 0 / .1)) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+body dialog.comment-next-report-dialog-shell .comment-next-report-dialog-cancel:hover {
+    border-color: var(--line-divider, rgb(0 0 0 / .1)) !important;
+    background: color-mix(in oklab, var(--deep-text, #27313f) 6%, transparent) !important;
+    color: var(--deep-text, #27313f) !important;
+}
+
+@media (max-width: 640px) {
+    body dialog.comment-next-report-dialog-shell {
+        inset: 0 !important;
+        width: min(22rem, calc(100vw - 24px)) !important;
+        max-width: none !important;
+        max-height: calc(100vh - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+        margin: auto !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    body dialog.comment-next-report-dialog-shell .comment-next-report-dialog {
+        max-height: calc(100vh - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+        padding: .75rem !important;
+        border-radius: 12px !important;
+    }
+
+    body dialog.comment-next-report-dialog-shell .comment-next-report-reasons {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    /* Keep the submit buttons visible while the form scrolls. */
+    body dialog.comment-next-report-dialog-shell .comment-next-report-dialog-actions {
+        position: sticky;
+        bottom: -1px;
+        z-index: 1;
+        margin-top: .5rem !important;
+        padding-top: .5rem;
+        padding-bottom: 2px;
+        border-top: 1px solid var(--comment-next-border-subtle-color, var(--line-divider, #e7ecf2));
+        background: var(--comment-next-modal-bg-color, var(--card-bg, #fff));
+    }
+}

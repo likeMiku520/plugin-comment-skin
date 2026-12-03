@@ -1,0 +1,17 @@
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: plugin-comment-skin-public-apis
+  labels:
+    halo.run/role-template: "true"
+    halo.run/hidden: "true"
+    rbac.authorization.halo.run/aggregate-to-anonymous: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "评论组件 Next 皮肤"
+    rbac.authorization.halo.run/display-name: "评论皮肤公开接口"
+rules:
+  # The skin script asks which rendered comments belong to the visitor, then
+  # retracts one of them. Both calls are POSTs, hence the create verb.
+  - apiGroups: [ "api.commentskin.halo.run" ]
+    resources: [ "ownership", "retract" ]
+    verbs: [ "create" ]

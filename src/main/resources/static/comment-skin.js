@@ -315,41 +315,48 @@
       display: flex !important;
     }
 
-    /* The search/count row now blends into the panel instead of reading as a separate box */
+    /* Search row: one full-width control that starts at the left edge. The
+       "N 个表情" counter is the right cap of the same pill, separated by a
+       hairline, so the field and the count read as one piece. */
     .comment-next-emote-head {
       box-sizing: border-box !important;
       display: flex !important;
       flex: 0 0 auto !important;
-      align-items: center !important;
-      gap: 10px !important;
+      align-items: stretch !important;
+      gap: 0 !important;
       min-width: 0 !important;
-      min-height: 48px !important;
-      padding: 2px 4px 8px !important;
+      min-height: 0 !important;
+      padding: 0 0 10px !important;
       border: 0 !important;
       background: transparent !important;
     }
     .comment-next-emote-search {
       box-sizing: border-box !important;
       display: flex !important;
-      /* Fixed length: the counter on the right must not resize the field. */
-      flex: 0 0 auto !important;
-      width: 320px !important;
-      max-width: calc(100% - 72px) !important;
+      flex: 1 1 auto !important;
+      width: auto !important;
+      max-width: none !important;
       align-items: center !important;
       min-width: 0 !important;
-      height: 36px !important;
+      height: 38px !important;
       gap: 8px !important;
-      padding: 0 13px !important;
-      border: 1px solid transparent !important;
-      border-radius: 999px !important;
+      padding: 0 12px 0 14px !important;
+      border: 1px solid var(--cc-border, #e3e8ee) !important;
+      border-right: 0 !important;
+      border-radius: 999px 0 0 999px !important;
       background: var(--cc-surface-soft, #f4f6f8) !important;
       color: var(--cc-muted, #8993a0) !important;
-      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease !important;
+      transition: border-color .15s ease, background .15s ease !important;
     }
     .comment-next-emote-search:focus-within {
       border-color: var(--cc-pin-border, oklch(.82 .07 250)) !important;
       background: var(--cc-surface, #fff) !important;
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--cc-pin, oklch(.7 .14 250)) 11%, transparent) !important;
+      box-shadow: none !important;
+    }
+    .comment-next-emote-head:has(.comment-next-emote-search:focus-within) .comment-next-emote-count {
+      border-color: var(--cc-pin-border, oklch(.82 .07 250)) !important;
+      background: var(--cc-surface, #fff) !important;
+      color: var(--cc-pin-hover, oklch(.62 .13 250)) !important;
     }
     /* Material Symbols "search", drawn as a mask so the glyph follows the
        muted text colour in both schemes. */
@@ -383,18 +390,25 @@
       color: var(--cc-placeholder, #a0aab5) !important;
     }
     .comment-next-emote-count {
+      box-sizing: border-box !important;
+      display: inline-flex !important;
       flex: 0 0 auto !important;
-      margin-left: auto !important;
-      padding: 0 3px !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      background: transparent !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 38px !important;
+      margin: 0 !important;
+      padding: 0 14px !important;
+      border: 1px solid var(--cc-border, #e3e8ee) !important;
+      border-left: 1px solid var(--cc-border-soft, #edf0f4) !important;
+      border-radius: 0 999px 999px 0 !important;
+      background: var(--cc-surface-soft, #f4f6f8) !important;
       color: var(--cc-muted, #8993a0) !important;
       font-size: 11.5px !important;
-      font-weight: 500 !important;
-      line-height: 1.2 !important;
+      font-weight: 600 !important;
+      line-height: 1 !important;
       white-space: nowrap !important;
       font-variant-numeric: tabular-nums !important;
+      transition: border-color .15s ease, background .15s ease, color .15s ease !important;
     }
 
     .comment-next-emote-body {
@@ -1140,6 +1154,193 @@
         overflow-y: auto !important;
       }
     }
+
+    /* Action row: like, reply, report and the injected delete share one visual
+       rule. The widget's own rules are Svelte-scoped, so an injected button
+       receives none of them; the report button is expanded to the primary
+       action size and the hover tint is cancelled for all four. The permalink
+       action is replaced by the delete button, so both anchors stay hidden. */
+    .comment-next-comment-anchor,
+    .comment-next-reply-anchor {
+      display: none !important;
+    }
+
+    .comment-next-comment-actions > button.cc-own-delete,
+    .comment-next-reply-actions > button.cc-own-delete {
+      box-sizing: border-box !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: .25rem !important;
+      min-width: 0 !important;
+      min-height: 1.75rem !important;
+      margin: 0 !important;
+      padding: 0 .35rem !important;
+      border: 0 !important;
+      border-radius: .375rem !important;
+      background: transparent !important;
+      color: var(--comment-next-muted-color, var(--cc-muted, #8993a0)) !important;
+      font-family: inherit !important;
+      font-size: .75rem !important;
+      font-weight: 620 !important;
+      line-height: 1.2 !important;
+      text-decoration: none !important;
+      cursor: pointer !important;
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      font-variant-numeric: tabular-nums !important;
+      transition: color 140ms ease-in-out, opacity 140ms ease-in-out !important;
+    }
+    .comment-next-reply-actions > button.cc-own-delete {
+      min-height: var(--reply-action-height, 1.75rem) !important;
+      font-weight: 600 !important;
+    }
+    /* The component dims its secondary actions to 45% and lifts the dimmer
+       while the comment (or reply) is hovered or focused. The delete button is
+       injected by this plugin, so it has to reproduce that pair itself to sit
+       in the row like the report action does. */
+    @media (hover: hover) and (pointer: fine) {
+      .comment-next-comment-actions > button.cc-own-delete,
+      .comment-next-reply-actions > button.cc-own-delete {
+        opacity: .45 !important;
+      }
+      .comment-next-comment-item:hover
+          > .comment-next-comment-main
+          > .comment-next-comment-actions
+          > button.cc-own-delete,
+      .comment-next-comment-item:focus-within
+          > .comment-next-comment-main
+          > .comment-next-comment-actions
+          > button.cc-own-delete,
+      .comment-next-reply-item:hover .comment-next-reply-actions > button.cc-own-delete,
+      .comment-next-reply-item:focus-within .comment-next-reply-actions > button.cc-own-delete {
+        opacity: 1 !important;
+      }
+    }
+    /* The like count and the reply label inherit the component's bare button
+       rule, which ships an invalid font-family: 620 declaration and therefore
+       applies no font weight at all — they read lighter than the injected
+       report / delete actions. Normalise size and weight per row to match. */
+    .comment-next-comment-actions > button,
+    .comment-next-reply-actions > button {
+      font-size: .75rem !important;
+      font-weight: 620 !important;
+      line-height: 1.2 !important;
+    }
+    .comment-next-reply-actions > button {
+      font-weight: 600 !important;
+    }
+    .cc-own-delete-icon {
+      flex: 0 0 auto !important;
+      display: block !important;
+    }
+
+    /* Report button: same box, font and spacing as like / reply. */
+    .comment-next-comment-actions .comment-next-report-button,
+    .comment-next-reply-actions .comment-next-report-button {
+      box-sizing: border-box !important;
+      height: auto !important;
+      min-width: 0 !important;
+      min-height: 1.75rem !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: .25rem !important;
+      margin: 0 !important;
+      padding: 0 .35rem !important;
+      border-radius: .375rem !important;
+      background: transparent !important;
+      font-family: inherit !important;
+      font-size: .75rem !important;
+      font-weight: 620 !important;
+      line-height: 1.2 !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+    .comment-next-reply-actions .comment-next-report-button {
+      min-height: var(--reply-action-height, 1.75rem) !important;
+      font-weight: 600 !important;
+    }
+    .comment-next-comment-actions .comment-next-report-button svg {
+      width: 15px !important;
+      height: 15px !important;
+    }
+    .comment-next-reply-actions .comment-next-report-button svg {
+      width: 13px !important;
+      height: 13px !important;
+    }
+    /* The report action keeps the component's muted default and takes its
+       caution colour on hover; reported/error states keep their own colours. */
+    .comment-next-comment-actions
+        .comment-next-report-button.comment-next-report-button-reported,
+    .comment-next-comment-actions
+        .comment-next-report-button.comment-next-report-button-reported:hover,
+    .comment-next-reply-actions
+        .comment-next-report-button.comment-next-report-button-reported,
+    .comment-next-reply-actions
+        .comment-next-report-button.comment-next-report-button-reported:hover {
+      color: var(--comment-next-success-color, #15803d) !important;
+    }
+    .comment-next-comment-actions
+        .comment-next-report-button.comment-next-report-button-error,
+    .comment-next-comment-actions
+        .comment-next-report-button.comment-next-report-button-error:hover,
+    .comment-next-reply-actions
+        .comment-next-report-button.comment-next-report-button-error,
+    .comment-next-reply-actions
+        .comment-next-report-button.comment-next-report-button-error:hover {
+      color: var(--comment-next-error-color, #dc2626) !important;
+    }
+
+    /* Hover feedback. The component itself already sends a liked comment's red
+       label to the theme colour on hover; the same affordance is extended to
+       reply (theme colour), report (caution) and delete (destructive). None of
+       them takes a background chip. */
+    .comment-next-comment-actions > button:enabled:hover,
+    .comment-next-comment-actions > button[aria-expanded='true'],
+    .comment-next-reply-actions > button:hover,
+    .comment-next-reply-actions > button[aria-expanded='true'],
+    .comment-next-comment-actions .comment-next-report-button:hover:not(:disabled),
+    .comment-next-reply-actions .comment-next-report-button:hover:not(:disabled) {
+      background: transparent !important;
+    }
+    .comment-next-comment-actions > button:enabled:hover:not(.comment-next-comment-action-liked):not(.cc-own-delete),
+    .comment-next-comment-actions > button[aria-expanded='true']:not(.comment-next-comment-action-liked):not(.cc-own-delete),
+    .comment-next-reply-actions > button:hover:not(.comment-next-reply-action-liked):not(.cc-own-delete),
+    .comment-next-reply-actions > button[aria-expanded='true']:not(.comment-next-reply-action-liked):not(.cc-own-delete) {
+      color: var(--comment-next-primary-color, #2563eb) !important;
+    }
+    /* Reported / error are terminal states with their own colours, so they are
+       excluded here instead of relying on rule order. */
+    .comment-next-comment-actions
+        .comment-next-report-button:hover:not(:disabled):not(.comment-next-report-button-reported):not(.comment-next-report-button-error),
+    .comment-next-reply-actions
+        .comment-next-report-button:hover:not(:disabled):not(.comment-next-report-button-reported):not(.comment-next-report-button-error) {
+      color: var(--comment-next-warning-color, #d97706) !important;
+    }
+    .comment-next-comment-actions > button.cc-own-delete:enabled:hover,
+    .comment-next-reply-actions > button.cc-own-delete:hover {
+      color: var(--comment-next-error-color, #dc2626) !important;
+    }
+
+    .comment-next-comment-actions > button.cc-own-delete[data-confirm="true"],
+    .comment-next-comment-actions > button.cc-own-delete[data-confirm="true"]:hover,
+    .comment-next-reply-actions > button.cc-own-delete[data-confirm="true"],
+    .comment-next-reply-actions > button.cc-own-delete[data-confirm="true"]:hover {
+      color: var(--comment-next-error-color, #dc2626) !important;
+    }
+    .comment-next-comment-actions > button.cc-own-delete:active,
+    .comment-next-reply-actions > button.cc-own-delete:active {
+      transform: translateY(1px) !important;
+    }
+    .comment-next-comment-actions > button.cc-own-delete:focus-visible,
+    .comment-next-reply-actions > button.cc-own-delete:focus-visible {
+      outline: 2px solid var(--comment-next-focus-border-color, #3b82f6) !important;
+      outline-offset: 1px !important;
+    }
+    .comment-next-comment-actions > button.cc-own-delete:disabled,
+    .comment-next-reply-actions > button.cc-own-delete:disabled {
+      cursor: not-allowed !important;
+      opacity: .64 !important;
+    }
 `;
 
   var EMOTE_PACKS_API = '/apis/api.commentnext.xhhao.com/v1alpha1/emotes';
@@ -1147,6 +1348,27 @@
   var EMOTE_PAGE_SIZE = 30;
   var tabThumbs;
   var tabThumbsRequest;
+
+  /* Author self-retract. The widget anchors every comment/reply with an id, and
+     the plugin endpoint tells this script which of them belong to the visitor.
+     The server is the authority; the sets here only decide where to show the
+     button. */
+  var OWNERSHIP_API = '/apis/api.commentskin.halo.run/v1alpha1/ownership';
+  var RETRACT_API = '/apis/api.commentskin.halo.run/v1alpha1/retract';
+  var ACCOUNT_STORAGE_KEYS = ['comment-next-anonymous-account', 'halo-comment-custom-account'];
+  var COMMENT_ANCHOR_PREFIX = 'comment-next-comment-';
+  var REPLY_ANCHOR_PREFIX = 'comment-next-reply-';
+  var ownedComments = new Set();
+  var ownedReplies = new Set();
+  var checkedItems = new Set();
+  var pendingItems = new Set();
+  var hiddenItems = new Set();
+  var ownershipQueue = [];
+  var ownershipTimer = 0;
+  var viewerKey;
+  var viewerGeneration = 0;
+  var ownershipFailures = 0;
+  var toastTimer = 0;
 
   /* The picker takes its page size from the comment plugin config, which accepts
      anything up to 100. Rewrite that single field in the config response so a
@@ -1295,6 +1517,7 @@
       window.requestAnimationFrame(function () {
         scheduled = false;
         decorateTabs(root);
+        decorateOwned(root);
       });
     }).observe(root, { childList: true, subtree: true });
   }
@@ -1306,6 +1529,7 @@
     }
     if (root.__commentSkinInstalled) {
       decorateTabs(root);
+      decorateOwned(root);
       return;
     }
     var style = document.createElement('style');
@@ -1315,9 +1539,31 @@
     root.__commentSkinInstalled = true;
     observeRoot(root);
     decorateTabs(root);
+    decorateOwned(root);
+  }
+
+  /* The compact report layout hides the per-reason description; keep it as the
+     chip's native tooltip so nothing is lost. The dialog is portaled to body,
+     so it is decorated alongside the widget hosts. */
+  function decorateReportDialog() {
+    var reasons = document.querySelectorAll(
+      'dialog.comment-next-report-dialog-shell .comment-next-report-reason'
+    );
+    for (var i = 0; i < reasons.length; i++) {
+      var reason = reasons[i];
+      if (reason.getAttribute('data-cc-compact') === 'true') {
+        continue;
+      }
+      var small = reason.querySelector('small');
+      if (small && small.textContent.trim()) {
+        reason.title = small.textContent.trim();
+      }
+      reason.setAttribute('data-cc-compact', 'true');
+    }
   }
 
   function scan() {
+    decorateReportDialog();
     var hosts = document.querySelectorAll(HOST_SELECTOR);
     for (var i = 0; i < hosts.length; i++) {
       inject(hosts[i]);
@@ -1344,7 +1590,12 @@
     if (!root) {
       return;
     }
-    new MutationObserver(scheduleScan).observe(root, { childList: true, subtree: true });
+    new MutationObserver(scheduleScan).observe(root, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['logged-in']
+    });
   }
 
   function positionDesktopEmotePanel(host) {
@@ -1408,6 +1659,357 @@
         grid.scrollTop = 0;
       });
     });
+  }
+
+  function storedGuestEmail() {
+    for (var i = 0; i < ACCOUNT_STORAGE_KEYS.length; i++) {
+      try {
+        var raw = window.localStorage.getItem(ACCOUNT_STORAGE_KEYS[i]);
+        if (!raw) {
+          continue;
+        }
+        var account = JSON.parse(raw);
+        if (account && typeof account.email === 'string' && account.email.trim()) {
+          return account.email.trim();
+        }
+      } catch (error) {
+        /* Storage is unavailable in some private modes. */
+      }
+    }
+    return '';
+  }
+
+  /* Svelte reflects the boolean custom-element prop as an attribute. Treat the
+     presence of "logged-in" as signed in and an explicit "false" as not. */
+  function hostSignedIn(host) {
+    if (!host || !host.getAttribute) {
+      return false;
+    }
+    var value = host.getAttribute('logged-in');
+    return value !== null && value !== 'false';
+  }
+
+  function pageSignedIn() {
+    var hosts = document.querySelectorAll(HOST_SELECTOR);
+    for (var i = 0; i < hosts.length; i++) {
+      if (hostSignedIn(hosts[i])) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function articleTarget(article) {
+    var id = article && article.id;
+    if (!id) {
+      return null;
+    }
+    if (id.indexOf(COMMENT_ANCHOR_PREFIX) === 0) {
+      return { type: 'comment', name: id.slice(COMMENT_ANCHOR_PREFIX.length) };
+    }
+    if (id.indexOf(REPLY_ANCHOR_PREFIX) === 0) {
+      return { type: 'reply', name: id.slice(REPLY_ANCHOR_PREFIX.length) };
+    }
+    return null;
+  }
+
+  function itemKey(target) {
+    return target.type + ':' + target.name;
+  }
+
+  function targetOwned(target) {
+    return target.type === 'comment' ? ownedComments.has(target.name) : ownedReplies.has(target.name);
+  }
+
+  function hideArticle(article) {
+    article.style.setProperty('display', 'none', 'important');
+  }
+
+  function resetDeleteButton(button) {
+    button.dataset.confirm = 'false';
+    button.dataset.busy = 'false';
+    button.disabled = false;
+    button.title = '删除';
+    var label = button.querySelector('span');
+    if (label) {
+      label.textContent = '删除';
+    }
+  }
+
+  function resetDeleteButtons() {
+    var hosts = document.querySelectorAll(HOST_SELECTOR);
+    for (var i = 0; i < hosts.length; i++) {
+      var root = hosts[i].shadowRoot;
+      if (!root) {
+        continue;
+      }
+      var buttons = root.querySelectorAll('.cc-own-delete');
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].parentNode.removeChild(buttons[j]);
+      }
+    }
+  }
+
+  function showToast(message) {
+    var toast = document.getElementById('cc-skin-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'cc-skin-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.setAttribute('data-visible', 'true');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.setAttribute('data-visible', 'false');
+    }, 3200);
+  }
+
+  /* A second identity (guest email added or user signed in) invalidates both the
+     cached ownership and the buttons rendered for the previous identity. */
+  function syncViewer() {
+    var key = (pageSignedIn() ? '1' : '0') + '|' + storedGuestEmail();
+    if (key === viewerKey) {
+      return;
+    }
+    viewerKey = key;
+    viewerGeneration += 1;
+    ownershipFailures = 0;
+    ownedComments = new Set();
+    ownedReplies = new Set();
+    checkedItems = new Set();
+    pendingItems = new Set();
+    ownershipQueue = [];
+    window.clearTimeout(ownershipTimer);
+    resetDeleteButtons();
+  }
+
+  function ensureDeleteButton(article, target) {
+    var isComment = target.type === 'comment';
+    var actions = article.querySelector(isComment
+      ? ':scope > .comment-next-comment-main > .comment-next-comment-actions'
+      : ':scope > .comment-next-reply-main > .comment-next-reply-actions');
+    if (!actions) {
+      return;
+    }
+    /* Scope the check to this item's own action row: a top-level comment also
+       contains the action rows of its replies. */
+    if (actions.querySelector('.cc-own-delete')) {
+      return;
+    }
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'cc-own-delete';
+    button.setAttribute('aria-label', isComment ? '删除这条评论' : '删除这条回复');
+    button.title = isComment ? '删除这条评论' : '删除这条回复';
+    var iconSize = isComment ? 15 : 13;
+    button.innerHTML = '<svg class="cc-own-delete-icon" viewBox="0 0 24 24" width="' + iconSize
+      + '" height="' + iconSize + '" fill="none" stroke="currentColor" stroke-width="2"'
+      + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<path d="M3 6h18"/>'
+      + '<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>'
+      + '<path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
+      + '<path d="M10 11v6"/>'
+      + '<path d="M14 11v6"/>'
+      + '</svg><span>删除</span>';
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      handleDelete(button, target);
+    });
+    var anchor = actions.querySelector(isComment
+      ? '.comment-next-comment-anchor'
+      : '.comment-next-reply-anchor');
+    if (anchor) {
+      actions.insertBefore(button, anchor);
+    } else {
+      actions.appendChild(button);
+    }
+  }
+
+  function hideTarget(target) {
+    var hosts = document.querySelectorAll(HOST_SELECTOR);
+    for (var i = 0; i < hosts.length; i++) {
+      var root = hosts[i].shadowRoot;
+      if (!root) {
+        continue;
+      }
+      var articles = root.querySelectorAll('article[id]');
+      for (var j = 0; j < articles.length; j++) {
+        var found = articleTarget(articles[j]);
+        if (found && found.type === target.type && found.name === target.name) {
+          hideArticle(articles[j]);
+        }
+      }
+    }
+  }
+
+  function handleDelete(button, target) {
+    if (button.dataset.busy === 'true') {
+      return;
+    }
+    var label = button.querySelector('span');
+    if (button.dataset.confirm !== 'true') {
+      button.dataset.confirm = 'true';
+      button.title = '再点一次确认删除';
+      if (label) {
+        label.textContent = '确认删除';
+      }
+      window.clearTimeout(button.__confirmTimer);
+      button.__confirmTimer = window.setTimeout(function () {
+        resetDeleteButton(button);
+      }, 4000);
+      return;
+    }
+    window.clearTimeout(button.__confirmTimer);
+    button.dataset.busy = 'true';
+    button.disabled = true;
+    if (label) {
+      label.textContent = '删除中';
+    }
+    window.fetch(RETRACT_API, {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Comment-Skin': '1'
+      },
+      body: JSON.stringify({
+        type: target.type,
+        name: target.name,
+        email: storedGuestEmail()
+      })
+    }).then(function (response) {
+      if (response.ok) {
+        return response.json();
+      }
+      var message = response.status === 403
+        ? '只能删除自己发布的评论'
+        : response.status === 404
+          ? '评论不存在或已被删除'
+          : response.status === 429
+            ? '操作太频繁，请稍后再试'
+            : '删除失败，请稍后再试';
+      var error = new Error(message);
+      error.handled = true;
+      throw error;
+    }).then(function () {
+      /* The item disappearing is the feedback; no toast on success. */
+      hiddenItems.add(itemKey(target));
+      hideTarget(target);
+    }).catch(function (error) {
+      resetDeleteButton(button);
+      showToast(error && error.handled ? error.message : '删除失败，请稍后再试');
+    });
+  }
+
+  function refreshOwned() {
+    var hosts = document.querySelectorAll(HOST_SELECTOR);
+    for (var i = 0; i < hosts.length; i++) {
+      if (hosts[i].shadowRoot) {
+        decorateOwned(hosts[i].shadowRoot);
+      }
+    }
+  }
+
+  function flushOwnership() {
+    var targets = ownershipQueue.splice(0, ownershipQueue.length);
+    if (!targets.length) {
+      return;
+    }
+    var generation = viewerGeneration;
+    window.fetch(OWNERSHIP_API, {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Comment-Skin': '1'
+      },
+      body: JSON.stringify({
+        email: storedGuestEmail(),
+        names: targets.map(function (target) {
+          return target.name;
+        })
+      })
+    }).then(function (response) {
+      if (!response.ok) {
+        throw new Error(String(response.status));
+      }
+      return response.json();
+    }).then(function (data) {
+      if (generation !== viewerGeneration) {
+        return;
+      }
+      ownershipFailures = 0;
+      var comments = (data && data.comments) || [];
+      var replies = (data && data.replies) || [];
+      comments.forEach(function (name) {
+        ownedComments.add(name);
+      });
+      replies.forEach(function (name) {
+        ownedReplies.add(name);
+      });
+      targets.forEach(function (target) {
+        var key = itemKey(target);
+        checkedItems.add(key);
+        pendingItems.delete(key);
+      });
+      refreshOwned();
+    }).catch(function () {
+      if (generation !== viewerGeneration) {
+        return;
+      }
+      /* A broken endpoint (RBAC, plugin disabled) must not cause a request on
+         every mutation; give up after two attempts for this identity. */
+      ownershipFailures += 1;
+      targets.forEach(function (target) {
+        var key = itemKey(target);
+        pendingItems.delete(key);
+        if (ownershipFailures >= 2) {
+          checkedItems.add(key);
+        }
+      });
+    });
+  }
+
+  function decorateOwned(root) {
+    if (!root) {
+      return;
+    }
+    syncViewer();
+    var email = storedGuestEmail();
+    var signedIn = pageSignedIn();
+    var articles = root.querySelectorAll('article[id]');
+    for (var i = 0; i < articles.length; i++) {
+      var article = articles[i];
+      var target = articleTarget(article);
+      if (!target) {
+        continue;
+      }
+      var key = itemKey(target);
+      if (hiddenItems.has(key)) {
+        hideArticle(article);
+        continue;
+      }
+      if (targetOwned(target)) {
+        ensureDeleteButton(article, target);
+        continue;
+      }
+      if (checkedItems.has(key) || pendingItems.has(key)) {
+        continue;
+      }
+      if (!email && !signedIn) {
+        continue;
+      }
+      pendingItems.add(key);
+      ownershipQueue.push(target);
+    }
+    if (ownershipQueue.length) {
+      window.clearTimeout(ownershipTimer);
+      ownershipTimer = window.setTimeout(flushOwnership, 80);
+    }
   }
 
   document.addEventListener('click', function (event) {
