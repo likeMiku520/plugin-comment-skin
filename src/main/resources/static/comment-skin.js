@@ -1249,10 +1249,9 @@
       display: flex !important;
       flex-direction: column !important;
       gap: .5rem !important;
-      padding: .75rem !important;
-      border: 1px solid var(--cc-border, #e3e8ee) !important;
-      border-radius: var(--cc-radius-control, .625rem) !important;
-      background: var(--cc-surface-soft, #f4f6f8) !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
     }
     .cc-verify[data-expanded="false"] .cc-verify-body {
       display: none !important;
