@@ -1187,33 +1187,75 @@
       }
     }
 
-    /* Email verification block inside the guest identity form. Control height and
-       accent come from the dialog's own composer tokens so the block reads as
-       part of the form rather than a bolt-on. The status pill lives next to the
-       "邮箱" label, not inside the block. */
+    /* The guest form is a single column now: 昵称 / 邮箱 / 邮箱验证 / 网站. The
+       verification area is a button that unfolds the code row, so the dialog stays
+       short until the visitor actually needs to verify an address. */
+    .comment-next-identity-form .comment-next-account-fields {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: .625rem !important;
+    }
+    .comment-next-identity-form-actions {
+      justify-content: space-between !important;
+    }
     .cc-verify {
       display: flex !important;
       flex-direction: column !important;
       gap: .5rem !important;
-      margin-block-start: .75rem !important;
+      min-inline-size: 0 !important;
+      margin: 0 !important;
+    }
+    .cc-verify-toggle {
+      box-sizing: border-box !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: 100% !important;
+      height: var(--comment-next-composer-control-height, 2.375rem) !important;
+      padding: 0 .6875rem !important;
+      border: 1px dashed var(--cc-border, #e3e8ee) !important;
+      border-radius: var(--cc-radius-control, .625rem) !important;
+      background: transparent !important;
+      color: var(--cc-muted, #8993a0) !important;
+      font: inherit !important;
+      font-size: .8125rem !important;
+      font-weight: 620 !important;
+      cursor: pointer !important;
+      transition: background .14s ease, border-color .14s ease, color .14s ease !important;
+    }
+    .cc-verify-toggle:hover {
+      border-color: var(--cc-pin-border, oklch(.82 .07 250)) !important;
+      background: var(--cc-pin-soft, oklch(.95 .03 250)) !important;
+      color: var(--cc-pin, oklch(.7 .14 250)) !important;
+    }
+    .cc-verify-toggle:focus-visible {
+      outline: 2px solid var(--comment-next-focus-border-color, currentColor) !important;
+      outline-offset: 2px !important;
+    }
+    .cc-verify-caret {
+      flex: 0 0 auto !important;
+      width: .4375rem !important;
+      height: .4375rem !important;
+      margin-block-start: -.25rem !important;
+      border-right: 1.5px solid currentColor !important;
+      border-bottom: 1.5px solid currentColor !important;
+      transform: rotate(45deg) !important;
+      transition: transform .16s ease, margin .16s ease !important;
+    }
+    .cc-verify[data-expanded="true"] .cc-verify-caret {
+      margin-block-start: .25rem !important;
+      transform: rotate(225deg) !important;
+    }
+    .cc-verify-body {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: .5rem !important;
       padding: .75rem !important;
       border: 1px solid var(--cc-border, #e3e8ee) !important;
-      border-radius: calc(var(--cc-radius-control, .625rem) + .125rem) !important;
+      border-radius: var(--cc-radius-control, .625rem) !important;
       background: var(--cc-surface-soft, #f4f6f8) !important;
     }
-
-    /* Two columns for the short fields, with the email on its own line so the
-       verification block sits directly under the address it belongs to. */
-    .comment-next-identity-form .comment-next-account-fields {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      grid-auto-flow: row dense !important;
-      gap: .625rem .75rem !important;
-    }
-    .comment-next-identity-form .comment-next-field:has(input[name="email"]) {
-      grid-column: 1 / -1 !important;
-    }
-    .comment-next-identity-form-actions {
-      justify-content: space-between !important;
+    .cc-verify[data-expanded="false"] .cc-verify-body {
+      display: none !important;
     }
     .cc-verify-row {
       display: flex !important;
@@ -1330,9 +1372,6 @@
       color: var(--comment-next-success-color, #15803d) !important;
     }
     @media (max-width: 26rem) {
-      .comment-next-identity-form .comment-next-account-fields {
-        grid-template-columns: minmax(0, 1fr) !important;
-      }
       .cc-verify-row {
         flex-direction: column !important;
       }
@@ -1823,6 +1862,16 @@
     }
   }
 
+  /* The verification area folds away: the dialog keeps one button until the
+     visitor actually needs the code fields. */
+  function setVerifyExpanded(block, expanded) {
+    block.dataset.expanded = expanded ? 'true' : 'false';
+    var toggle = block.querySelector('.cc-verify-toggle');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+  }
+
   function markVerified(form, block) {
     var email = verifyEmailOf(form);
     if (email) {
@@ -1831,6 +1880,11 @@
     }
     setConfirmEnabled(form, true);
     setVerifyState(block, 'verified', '该邮箱已验证，可以直接发布评论。', '');
+    setVerifyExpanded(block, false);
+    var toggleText = block.querySelector('.cc-verify-toggle-text');
+    if (toggleText) {
+      toggleText.textContent = '邮箱已验证';
+    }
     var code = block.querySelector('.cc-verify-input');
     var send = block.querySelector('.cc-verify-send');
     var submit = block.querySelector('.cc-verify-submit');
@@ -1853,6 +1907,10 @@
     block.__ticker = 0;
     setConfirmEnabled(form, false);
     setVerifyState(block, 'idle', '填写邮箱后点「发送验证码」，收到验证码后点「验证邮箱」。', '');
+    var toggleText = block.querySelector('.cc-verify-toggle-text');
+    if (toggleText) {
+      toggleText.textContent = '邮箱验证';
+    }
     var code = block.querySelector('.cc-verify-input');
     var send = block.querySelector('.cc-verify-send');
     var submit = block.querySelector('.cc-verify-submit');
@@ -2100,21 +2158,47 @@
     var block = document.createElement('div');
     block.className = 'cc-verify';
     block.dataset.state = 'idle';
+    block.dataset.expanded = 'false';
     block.innerHTML =
-      '<div class="cc-verify-row">'
+      '<button type="button" class="cc-verify-toggle" aria-expanded="false">'
+      + '<span class="cc-verify-toggle-text">邮箱验证</span>'
+      + '<span class="cc-verify-caret" aria-hidden="true"></span>'
+      + '</button>'
+      + '<div class="cc-verify-body">'
+      + '<div class="cc-verify-row">'
       + '<input class="cc-verify-input" type="text" inputmode="numeric" autocomplete="one-time-code"'
       + ' maxlength="6" placeholder="6 位验证码" aria-label="邮箱验证码">'
       + '<button type="button" class="cc-verify-send">发送验证码</button>'
       + '</div>'
       + '<button type="button" class="cc-verify-submit">验证邮箱</button>'
       + '<p class="cc-verify-hint" data-cc-verify-hint>'
-      + '填写邮箱后点「发送验证码」，收到验证码后点「验证邮箱」。</p>';
-    var actions = form.querySelector('.comment-next-identity-form-actions');
-    form.insertBefore(block, actions || null);
+      + '填写邮箱后点「发送验证码」，收到验证码后点「验证邮箱」。</p>'
+      + '</div>';
+
+    // Directly under the email field, above the website field.
+    var website = form.querySelector('.comment-next-field-website');
+    if (!website) {
+      var websiteInput = form.querySelector('input[name="website"]');
+      website = websiteInput && websiteInput.closest
+        ? websiteInput.closest('.comment-next-field') : null;
+    }
+    var anchor = website || form.querySelector('.comment-next-identity-form-actions');
+    if (anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(block, anchor);
+    } else {
+      form.appendChild(block);
+    }
+
     /* Locked from the first paint: the probe below only unlocks it. */
     setConfirmEnabled(form, false);
     updateTag(form, 'unverified');
 
+    var toggle = block.querySelector('.cc-verify-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        setVerifyExpanded(block, block.dataset.expanded !== 'true');
+      });
+    }
     var send = block.querySelector('.cc-verify-send');
     if (send) {
       send.addEventListener('click', function () {
@@ -2143,6 +2227,7 @@
     if (emailInput) {
       emailInput.addEventListener('change', function () {
         resetVerifyBlock(form, block);
+        setVerifyExpanded(block, true);
         refreshVerifyStatus(form, block, true);
       });
       emailInput.addEventListener('blur', function () {
