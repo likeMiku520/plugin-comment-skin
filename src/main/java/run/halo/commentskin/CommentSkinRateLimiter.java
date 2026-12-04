@@ -40,7 +40,7 @@ public class CommentSkinRateLimiter {
         var window = windows.computeIfAbsent(key, ignored -> new Window());
         if (!window.tryAcquire(now, limit)) {
             throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,
-                "Too many comment skin requests, please retry later");
+                "请求过于频繁，请稍后再试");
         }
         if (windows.size() > MAX_CLIENTS) {
             purge(now);

@@ -12,8 +12,10 @@ spec:
   homepage: https://github.com/likeMiku520/plugin-comment-skin
   repo: https://github.com/likeMiku520/plugin-comment-skin
   issues: https://github.com/likeMiku520/plugin-comment-skin/issues
-  displayName: "评论组件 Next 皮肤"
-  description: "为「评论组件 Next」提供评论区样式修改，并允许评论者撤回自己的评论"
+  displayName: "评论组件 Next 增强"
+  description: "「评论组件 Next」的附属增强插件：定制评论区样式，并提供评论撤回、最近评论接口与侧边栏组件等额外能力"
+  settingName: plugin-comment-skin-settings
+  configMapName: plugin-comment-skin-config
   license:
     - name: "GPL-3.0"
       url: "https://www.gnu.org/licenses/gpl-3.0.html"

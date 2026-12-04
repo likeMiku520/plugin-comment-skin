@@ -7,11 +7,25 @@ metadata:
     halo.run/hidden: "true"
     rbac.authorization.halo.run/aggregate-to-anonymous: "true"
   annotations:
-    rbac.authorization.halo.run/module: "评论组件 Next 皮肤"
-    rbac.authorization.halo.run/display-name: "评论皮肤公开接口"
+    rbac.authorization.halo.run/module: "评论组件 Next 增强"
+    rbac.authorization.halo.run/display-name: "评论增强公开接口"
 rules:
   # The skin script asks which rendered comments belong to the visitor, then
   # retracts one of them. Both calls are POSTs, hence the create verb.
   - apiGroups: [ "api.commentskin.halo.run" ]
     resources: [ "ownership", "retract" ]
     verbs: [ "create" ]
+  # Theme sidebars read the newest public comments. Read only, no visitor data.
+  # A collection read is an RBAC "list" in Halo; "get" covers a single-item
+  # variant, so both are granted.
+  - apiGroups: [ "api.commentskin.halo.run" ]
+    resources: [ "recent-comments" ]
+    verbs: [ "get", "list" ]
+  # Email verification for guest commenters: request a code, submit it, and ask
+  # whether an address is already known.
+  - apiGroups: [ "api.commentskin.halo.run" ]
+    resources: [ "verify-email-send", "verify-email-check" ]
+    verbs: [ "create" ]
+  - apiGroups: [ "api.commentskin.halo.run" ]
+    resources: [ "verify-email-status" ]
+    verbs: [ "get", "list" ]

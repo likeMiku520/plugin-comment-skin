@@ -315,9 +315,9 @@
       display: flex !important;
     }
 
-    /* Search row: one full-width control that starts at the left edge. The
-       "N 个表情" counter is the right cap of the same pill, separated by a
-       hairline, so the field and the count read as one piece. */
+    /* Search row: the whole row is one pill. The field and the "N 个表情"
+       counter sit inside it, split by a hairline, so the counter no longer
+       brings a second box of its own. */
     .comment-next-emote-head {
       box-sizing: border-box !important;
       display: flex !important;
@@ -326,9 +326,16 @@
       gap: 0 !important;
       min-width: 0 !important;
       min-height: 0 !important;
-      padding: 0 0 10px !important;
-      border: 0 !important;
-      background: transparent !important;
+      margin: 0 0 10px !important;
+      padding: 0 !important;
+      border: 1px solid var(--cc-border, #e3e8ee) !important;
+      border-radius: 999px !important;
+      background: var(--cc-surface-soft, #f4f6f8) !important;
+      transition: border-color .15s ease, background .15s ease !important;
+    }
+    .comment-next-emote-head:has(.comment-next-emote-search:focus-within) {
+      border-color: var(--cc-pin-border, oklch(.82 .07 250)) !important;
+      background: var(--cc-surface, #fff) !important;
     }
     .comment-next-emote-search {
       box-sizing: border-box !important;
@@ -341,22 +348,15 @@
       height: 38px !important;
       gap: 8px !important;
       padding: 0 12px 0 14px !important;
-      border: 1px solid var(--cc-border, #e3e8ee) !important;
-      border-right: 0 !important;
+      border: 0 !important;
       border-radius: 999px 0 0 999px !important;
-      background: var(--cc-surface-soft, #f4f6f8) !important;
+      background: transparent !important;
       color: var(--cc-muted, #8993a0) !important;
-      transition: border-color .15s ease, background .15s ease !important;
     }
     .comment-next-emote-search:focus-within {
-      border-color: var(--cc-pin-border, oklch(.82 .07 250)) !important;
-      background: var(--cc-surface, #fff) !important;
+      border: 0 !important;
+      background: transparent !important;
       box-shadow: none !important;
-    }
-    .comment-next-emote-head:has(.comment-next-emote-search:focus-within) .comment-next-emote-count {
-      border-color: var(--cc-pin-border, oklch(.82 .07 250)) !important;
-      background: var(--cc-surface, #fff) !important;
-      color: var(--cc-pin-hover, oklch(.62 .13 250)) !important;
     }
     /* Material Symbols "search", drawn as a mask so the glyph follows the
        muted text colour in both schemes. */
@@ -389,26 +389,41 @@
     .comment-next-emote-search input::placeholder {
       color: var(--cc-placeholder, #a0aab5) !important;
     }
+    /* Counter: plain text inside the pill, separated by a hairline drawn as a
+       pseudo element so it never touches the rounded caps. */
     .comment-next-emote-count {
       box-sizing: border-box !important;
+      position: relative !important;
       display: inline-flex !important;
       flex: 0 0 auto !important;
       align-items: center !important;
       justify-content: center !important;
       height: 38px !important;
       margin: 0 !important;
-      padding: 0 14px !important;
-      border: 1px solid var(--cc-border, #e3e8ee) !important;
-      border-left: 1px solid var(--cc-border-soft, #edf0f4) !important;
+      padding: 0 13px 0 12px !important;
+      border: 0 !important;
       border-radius: 0 999px 999px 0 !important;
-      background: var(--cc-surface-soft, #f4f6f8) !important;
+      background: transparent !important;
       color: var(--cc-muted, #8993a0) !important;
-      font-size: 11.5px !important;
+      font-size: 11px !important;
       font-weight: 600 !important;
+      letter-spacing: .02em !important;
       line-height: 1 !important;
       white-space: nowrap !important;
       font-variant-numeric: tabular-nums !important;
-      transition: border-color .15s ease, background .15s ease, color .15s ease !important;
+      transition: color .15s ease !important;
+    }
+    .comment-next-emote-count::before {
+      content: "" !important;
+      position: absolute !important;
+      left: 0 !important;
+      top: 9px !important;
+      bottom: 9px !important;
+      width: 1px !important;
+      background: var(--cc-border-soft, #edf0f4) !important;
+    }
+    .comment-next-emote-head:has(.comment-next-emote-search:focus-within) .comment-next-emote-count {
+      color: var(--cc-pin-hover, oklch(.62 .13 250)) !important;
     }
 
     .comment-next-emote-body {
@@ -707,7 +722,7 @@
         width: 100vw !important;
         max-width: 100vw !important;
         height: auto !important;
-        max-height: min(70dvh, calc(3 * 68px + 2 * 3px + 3px + 110px)) !important;
+        max-height: min(70dvh, calc(3 * 68px + 2 * 3px + 3px + 118px)) !important;
         min-height: 0 !important;
         margin: 0 !important;
         padding: 7px 8px calc(5px + env(safe-area-inset-bottom, 0px)) !important;
@@ -723,7 +738,8 @@
       }
       .comment-next-emote-head {
         min-height: 43px !important;
-        padding: 0 2px 5px !important;
+        padding: 0 2px !important;
+        margin: 0 0 5px !important;
       }
       .comment-next-emote-search {
         height: 33px !important;
@@ -741,7 +757,7 @@
         flex-wrap: wrap !important;
         justify-content: center !important;
         gap: 4px !important;
-        padding: 5px 1px 2px !important;
+        padding: 5px 1px 4px !important;
         overflow: visible !important;
       }
       .comment-next-emote-tabs button {
@@ -795,7 +811,7 @@
     @media (max-width: 780px) and (max-height: 560px) {
       .comment-next-emote-panel {
         height: auto !important;
-        max-height: min(70dvh, calc(3 * 62px + 2 * 3px + 3px + 105px)) !important;
+        max-height: min(70dvh, calc(3 * 62px + 2 * 3px + 3px + 113px)) !important;
       }
       .comment-next-emote-grid,
       .comment-next-emote-grid-image {
@@ -966,7 +982,9 @@
     }
 
     /* Category dock: one horizontal, left-aligned row; every button keeps
-       its natural width instead of inheriting Svelte's full-width default. */
+       its natural width instead of inheriting Svelte's full-width default.
+       The row scrolls, and the thin bar underneath is the only affordance that
+       says so -- without it a cut-off last tab looks like a layout bug. */
     .comment-next-emote-tabs {
       box-sizing: border-box !important;
       display: flex !important;
@@ -979,14 +997,28 @@
       width: 100% !important;
       min-width: 0 !important;
       max-width: 100% !important;
+      padding: 7px 4px 4px !important;
       overflow-x: auto !important;
       overflow-y: hidden !important;
       white-space: nowrap !important;
-      scrollbar-width: none !important;
+      scrollbar-width: thin !important;
+      scrollbar-color: color-mix(in srgb, var(--cc-muted, #8993a0) 30%, transparent) transparent !important;
       -webkit-overflow-scrolling: touch !important;
     }
     .comment-next-emote-tabs::-webkit-scrollbar {
-      display: none !important;
+      display: block !important;
+      height: 5px !important;
+    }
+    .comment-next-emote-tabs::-webkit-scrollbar-track {
+      background: transparent !important;
+      border-radius: 999px !important;
+    }
+    .comment-next-emote-tabs::-webkit-scrollbar-thumb {
+      border-radius: 999px !important;
+      background: color-mix(in srgb, var(--cc-muted, #8993a0) 30%, transparent) !important;
+    }
+    .comment-next-emote-tabs::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--cc-muted, #8993a0) 50%, transparent) !important;
     }
     .comment-next-emote-tabs button {
       display: inline-flex !important;
@@ -1152,6 +1184,161 @@
       }
       .comment-next-emote-content {
         overflow-y: auto !important;
+      }
+    }
+
+    /* Email verification block inside the guest identity form. Control height and
+       accent come from the dialog's own composer tokens so the block reads as
+       part of the form rather than a bolt-on. The status pill lives next to the
+       "邮箱" label, not inside the block. */
+    .cc-verify {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: .5rem !important;
+      margin-block-start: .75rem !important;
+      padding: .75rem !important;
+      border: 1px solid var(--cc-border, #e3e8ee) !important;
+      border-radius: calc(var(--cc-radius-control, .625rem) + .125rem) !important;
+      background: var(--cc-surface-soft, #f4f6f8) !important;
+    }
+
+    /* Two columns for the short fields, with the email on its own line so the
+       verification block sits directly under the address it belongs to. */
+    .comment-next-identity-form .comment-next-account-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-auto-flow: row dense !important;
+      gap: .625rem .75rem !important;
+    }
+    .comment-next-identity-form .comment-next-field:has(input[name="email"]) {
+      grid-column: 1 / -1 !important;
+    }
+    .comment-next-identity-form-actions {
+      justify-content: space-between !important;
+    }
+    .cc-verify-row {
+      display: flex !important;
+      gap: .375rem !important;
+      align-items: stretch !important;
+    }
+    .cc-verify-input {
+      box-sizing: border-box !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      height: var(--comment-next-composer-control-height, 2.375rem) !important;
+      padding: 0 .625rem !important;
+      border: 1px solid var(--cc-border, #e3e8ee) !important;
+      border-radius: var(--cc-radius-control, .625rem) !important;
+      background: var(--cc-surface, #fff) !important;
+      color: var(--cc-text, #27313f) !important;
+      font: inherit !important;
+      font-size: .8125rem !important;
+      letter-spacing: .14em !important;
+      text-align: center !important;
+    }
+    .cc-verify-input:focus {
+      outline: none !important;
+      border-color: var(--cc-pin-border, oklch(.82 .07 250)) !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--cc-pin, oklch(.7 .14 250)) 14%, transparent) !important;
+    }
+    .cc-verify-input:disabled {
+      color: var(--comment-next-success-color, #15803d) !important;
+      border-style: dashed !important;
+    }
+    .cc-verify-send {
+      box-sizing: border-box !important;
+      flex: 0 0 auto !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: var(--comment-next-composer-control-height, 2.375rem) !important;
+      padding: 0 .6875rem !important;
+      border: 1px solid transparent !important;
+      border-radius: var(--cc-radius-control, .625rem) !important;
+      background: var(--cc-pin-soft, oklch(.95 .03 250)) !important;
+      color: var(--cc-pin-hover, oklch(.62 .13 250)) !important;
+      font: inherit !important;
+      font-size: .8125rem !important;
+      font-weight: 650 !important;
+      white-space: nowrap !important;
+      cursor: pointer !important;
+      transition: background .14s ease, opacity .14s ease !important;
+    }
+    .cc-verify-send:not(:disabled):hover {
+      background: color-mix(in srgb, var(--cc-pin, oklch(.7 .14 250)) 18%, transparent) !important;
+    }
+    .cc-verify-send:disabled {
+      cursor: default !important;
+      opacity: .55 !important;
+    }
+    .cc-verify-submit {
+      box-sizing: border-box !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      height: var(--comment-next-composer-control-height, 2.375rem) !important;
+      border: 1px solid transparent !important;
+      border-radius: var(--cc-radius-control, .625rem) !important;
+      background: var(--cc-pin, oklch(.7 .14 250)) !important;
+      color: var(--cc-pin-ink, #fff) !important;
+      font: inherit !important;
+      font-size: .8125rem !important;
+      font-weight: 650 !important;
+      cursor: pointer !important;
+      transition: background .14s ease, opacity .14s ease !important;
+    }
+    .cc-verify-submit:not(:disabled):hover {
+      background: var(--cc-pin-hover, oklch(.62 .13 250)) !important;
+    }
+    .cc-verify-submit:disabled {
+      cursor: default !important;
+      opacity: .55 !important;
+    }
+    .cc-verify-send:focus-visible,
+    .cc-verify-submit:focus-visible {
+      outline: 2px solid var(--comment-next-focus-border-color, currentColor) !important;
+      outline-offset: 2px !important;
+    }
+    .cc-verify-hint {
+      margin: 0 !important;
+      font-size: .75rem !important;
+      line-height: 1.45 !important;
+      color: var(--cc-muted, #8993a0) !important;
+    }
+    .cc-verify-hint[data-tone="error"] {
+      color: var(--comment-next-error-color, #dc2626) !important;
+    }
+    .cc-verify-tag {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin-inline-start: .375rem !important;
+      padding: 0 .4375rem !important;
+      height: 1.125rem !important;
+      border-radius: 999px !important;
+      background: var(--cc-fill-soft, rgb(0 0 0 / .05)) !important;
+      color: var(--cc-muted, #8993a0) !important;
+      font-size: .6875rem !important;
+      font-weight: 600 !important;
+      line-height: 1 !important;
+      vertical-align: middle !important;
+      white-space: nowrap !important;
+      user-select: none !important;
+    }
+    .cc-verify-tag[data-state="verified"] {
+      background: color-mix(in srgb, var(--comment-next-success-color, #15803d) 15%, transparent) !important;
+      color: var(--comment-next-success-color, #15803d) !important;
+    }
+    @media (max-width: 26rem) {
+      .comment-next-identity-form .comment-next-account-fields {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .cc-verify-row {
+        flex-direction: column !important;
+      }
+      .cc-verify-input,
+      .cc-verify-send {
+        width: 100% !important;
       }
     }
 
@@ -1518,6 +1705,10 @@
         scheduled = false;
         decorateTabs(root);
         decorateOwned(root);
+        /* The identity dialog lives inside this shadow root, so the document
+           level observer never sees it open; without this line the verification
+           block only appeared on the next unrelated mutation. */
+        decorateIdentity(root);
       });
     }).observe(root, { childList: true, subtree: true });
   }
@@ -1530,6 +1721,7 @@
     if (root.__commentSkinInstalled) {
       decorateTabs(root);
       decorateOwned(root);
+      decorateIdentity(root);
       return;
     }
     var style = document.createElement('style');
@@ -1540,6 +1732,442 @@
     observeRoot(root);
     decorateTabs(root);
     decorateOwned(root);
+    decorateIdentity(root);
+  }
+
+  /* Guest email verification. The identity dialog is the only place a guest can
+     set the address a comment will carry, so the verification block sits at the
+     bottom of that form. The server enforces the same rule when a comment is
+     created, which makes this block a guide rather than the gate itself.
+
+     The address travels in the body and in the query string: some reverse
+     proxies drop POST bodies, and the endpoints accept either. */
+  var VERIFY_SEND_API = '/apis/api.commentskin.halo.run/v1alpha1/verify-email-send';
+  var VERIFY_CHECK_API = '/apis/api.commentskin.halo.run/v1alpha1/verify-email-check';
+  var VERIFY_STATUS_API = '/apis/api.commentskin.halo.run/v1alpha1/verify-email-status';
+  var STATUS_CACHE_MS = 20000;
+  var verifiedEmails = new Set();
+  var statusCache = Object.create(null);
+
+  function normalizedEmail(value) {
+    return String(value == null ? '' : value).trim().toLowerCase();
+  }
+
+  function skinFetch(url, options) {
+    var init = options || {};
+    init.credentials = 'include';
+    init.headers = Object.assign({ 'X-Comment-Skin': '1' }, init.headers || {});
+    return window.fetch(url, init);
+  }
+
+  function problemText(response) {
+    return response.json().then(function (body) {
+      return (body && (body.detail || body.title)) || '';
+    }).catch(function () {
+      return '';
+    });
+  }
+
+  function verifyEmailOf(form) {
+    var input = form.querySelector('input[name="email"]');
+    return input ? normalizedEmail(input.value) : '';
+  }
+
+  /* The status sits next to the email label, so it reads as a property of the
+     address rather than as part of the button row. */
+  function updateTag(form, state) {
+    var emailInput = form.querySelector('input[name="email"]');
+    var field = emailInput && emailInput.closest ? emailInput.closest('.comment-next-field') : null;
+    if (!field) {
+      return;
+    }
+    var label = field.querySelector('span') || field;
+    var tag = label.querySelector('.cc-verify-tag');
+    if (!tag) {
+      tag = document.createElement('span');
+      tag.className = 'cc-verify-tag';
+      label.appendChild(tag);
+    }
+    var verified = state === 'verified';
+    tag.textContent = verified ? '已验证' : '未验证';
+    tag.dataset.state = verified ? 'verified' : 'unverified';
+    tag.title = verified ? '该邮箱已验证，可直接发布评论' : '该邮箱尚未验证';
+  }
+
+  function setVerifyState(block, state, hint, tone) {
+    block.dataset.state = state;
+    var hintNode = block.querySelector('[data-cc-verify-hint]');
+    if (hintNode) {
+      hintNode.textContent = hint;
+      hintNode.dataset.tone = tone || '';
+    }
+    var form = block.closest ? block.closest('.comment-next-identity-form') : null;
+    if (form) {
+      updateTag(form, state);
+    }
+  }
+
+  /* The confirm button is the only way to save the guest identity, so disabling
+     it is what actually keeps an unverified address from being stored. */
+  function setConfirmEnabled(form, enabled) {
+    var confirm = form.querySelector('.comment-next-identity-confirm');
+    if (!confirm) {
+      return;
+    }
+    confirm.disabled = !enabled;
+    confirm.setAttribute('aria-disabled', enabled ? 'false' : 'true');
+    if (enabled) {
+      confirm.removeAttribute('title');
+    } else {
+      confirm.title = '请先完成邮箱验证';
+    }
+  }
+
+  function markVerified(form, block) {
+    var email = verifyEmailOf(form);
+    if (email) {
+      verifiedEmails.add(email);
+      statusCache[email] = { at: Date.now(), verified: true, enabled: true };
+    }
+    setConfirmEnabled(form, true);
+    setVerifyState(block, 'verified', '该邮箱已验证，可以直接发布评论。', '');
+    var code = block.querySelector('.cc-verify-input');
+    var send = block.querySelector('.cc-verify-send');
+    var submit = block.querySelector('.cc-verify-submit');
+    if (code) {
+      code.disabled = true;
+      code.value = '';
+      code.placeholder = '邮箱已验证';
+    }
+    if (send) {
+      send.disabled = true;
+      send.textContent = '已验证';
+    }
+    if (submit) {
+      submit.disabled = true;
+    }
+  }
+
+  function resetVerifyBlock(form, block) {
+    window.clearInterval(block.__ticker);
+    block.__ticker = 0;
+    setConfirmEnabled(form, false);
+    setVerifyState(block, 'idle', '填写邮箱后点「发送验证码」，收到验证码后点「验证邮箱」。', '');
+    var code = block.querySelector('.cc-verify-input');
+    var send = block.querySelector('.cc-verify-send');
+    var submit = block.querySelector('.cc-verify-submit');
+    if (code) {
+      code.disabled = false;
+      code.value = '';
+      code.placeholder = '6 位验证码';
+    }
+    if (send) {
+      send.disabled = false;
+      send.textContent = '发送验证码';
+    }
+    if (submit) {
+      submit.disabled = false;
+    }
+  }
+
+  function rememberStatus(email, body) {
+    if (!email) {
+      return null;
+    }
+    var status = {
+      at: Date.now(),
+      verified: !!(body && body.verified),
+      enabled: !(body && body.enabled === false)
+    };
+    statusCache[email] = status;
+    return status;
+  }
+
+  function applyStatus(form, block, status) {
+    if (!status.enabled) {
+      /* The site turned the gate off; drop the block and let the form save. */
+      if (window.console && console.info) {
+        console.info('[comment-skin] 邮箱验证未开启', status);
+      }
+      hideVerifyBlock(form, block);
+      return;
+    }
+    if (status.verified) {
+      markVerified(form, block);
+      return;
+    }
+    setConfirmEnabled(form, false);
+    setVerifyState(block, 'idle', '填写邮箱后点「发送验证码」，收到验证码后点「验证邮箱」。', '');
+  }
+
+  function refreshVerifyStatus(form, block, force) {
+    var email = verifyEmailOf(form);
+    if (!email) {
+      resetVerifyBlock(form, block);
+      return;
+    }
+    if (verifiedEmails.has(email)) {
+      markVerified(form, block);
+      return;
+    }
+    var cached = statusCache[email];
+    if (!force && cached && Date.now() - cached.at < STATUS_CACHE_MS) {
+      applyStatus(form, block, cached);
+      return;
+    }
+    // One probe per address at a time: the widget re-runs decoration on every
+    // DOM change, and probing each time is what drained the rate limit.
+    if (form.__ccStatusPending === email) {
+      return;
+    }
+    form.__ccStatusPending = email;
+    skinFetch(VERIFY_STATUS_API + '?email=' + encodeURIComponent(email), {
+      headers: { Accept: 'application/json' }
+    }).then(function (response) {
+      return response.ok ? response.json() : null;
+    }).then(function (body) {
+      if (form.__ccStatusPending === email) {
+        form.__ccStatusPending = null;
+      }
+      if (!body || verifyEmailOf(form) !== email) {
+        return;
+      }
+      applyStatus(form, block, rememberStatus(email, body));
+    }).catch(function () {
+      if (form.__ccStatusPending === email) {
+        form.__ccStatusPending = null;
+      }
+      setConfirmEnabled(form, false);
+    });
+  }
+
+  function startCountdown(block, seconds) {
+    var send = block.querySelector('.cc-verify-send');
+    if (!send) {
+      return;
+    }
+    var left = seconds;
+    send.disabled = true;
+    send.textContent = left + ' 秒后重发';
+    window.clearInterval(block.__ticker);
+    block.__ticker = window.setInterval(function () {
+      left -= 1;
+      if (left <= 0) {
+        window.clearInterval(block.__ticker);
+        block.__ticker = 0;
+        send.disabled = false;
+        send.textContent = '重新发送';
+        return;
+      }
+      send.textContent = left + ' 秒后重发';
+    }, 1000);
+  }
+
+  function sendVerifyCode(form, block) {
+    var email = verifyEmailOf(form);
+    if (!email) {
+      setVerifyState(block, 'error', '请先填写邮箱地址。', 'error');
+      var emailInput = form.querySelector('input[name="email"]');
+      if (emailInput) {
+        emailInput.focus();
+      }
+      return;
+    }
+    var send = block.querySelector('.cc-verify-send');
+    if (send && send.disabled) {
+      return;
+    }
+    if (send) {
+      send.disabled = true;
+      send.textContent = '发送中…';
+    }
+    setVerifyState(block, 'sending', '正在向 ' + email + ' 发送验证码…', '');
+    skinFetch(VERIFY_SEND_API + '?email=' + encodeURIComponent(email), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email: email })
+    }).then(function (response) {
+      if (response.ok) {
+        return response.json().then(function (body) {
+          setVerifyState(block, 'sent',
+            '验证码已发到 ' + email + '，5 分钟内有效；收到后填到上方输入框并点「验证邮箱」。', '');
+          startCountdown(block, (body && body.resendAfter) || 60);
+          var code = block.querySelector('.cc-verify-input');
+          if (code) {
+            code.disabled = false;
+            code.focus();
+          }
+        });
+      }
+      return problemText(response).then(function (message) {
+        setVerifyState(block, 'error', '发送失败',
+          message || '验证码发送失败，请稍后再试。', 'error');
+        if (send) {
+          send.disabled = false;
+          send.textContent = '重新发送';
+        }
+      });
+    }).catch(function () {
+      setVerifyState(block, 'error', '发送失败', '网络异常，请稍后再试。', 'error');
+      if (send) {
+        send.disabled = false;
+        send.textContent = '发送验证码';
+      }
+    });
+  }
+
+  function checkVerifyCode(form, block) {
+    var codeInput = block.querySelector('.cc-verify-input');
+    var code = codeInput ? codeInput.value.trim() : '';
+    var email = verifyEmailOf(form);
+    if (!email) {
+      setVerifyState(block, 'error', '请先填写邮箱地址。', 'error');
+      return;
+    }
+    if (!/^\d{4,8}$/.test(code)) {
+      setVerifyState(block, 'error', '请输入 6 位验证码。', 'error');
+      if (codeInput) {
+        codeInput.focus();
+      }
+      return;
+    }
+    var submit = block.querySelector('.cc-verify-submit');
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = '验证中…';
+    }
+    setVerifyState(block, 'checking', '正在校验验证码…', '');
+    skinFetch(VERIFY_CHECK_API + '?email=' + encodeURIComponent(email)
+      + '&code=' + encodeURIComponent(code), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email: email, code: code })
+    }).then(function (response) {
+      if (submit) {
+        submit.disabled = false;
+        submit.textContent = '验证邮箱';
+      }
+      if (response.ok) {
+        markVerified(form, block);
+        return;
+      }
+      return problemText(response).then(function (message) {
+        setVerifyState(block, 'error', '验证失败',
+          message || '验证码不正确。', 'error');
+        if (codeInput) {
+          codeInput.select();
+        }
+      });
+    }).catch(function () {
+      if (submit) {
+        submit.disabled = false;
+        submit.textContent = '验证邮箱';
+      }
+      setVerifyState(block, 'error', '验证失败', '网络异常，请稍后再试。', 'error');
+    });
+  }
+
+  function hideVerifyBlock(form, block) {
+    window.clearInterval(block.__ticker);
+    block.__ticker = 0;
+    if (block.parentNode) {
+      block.parentNode.removeChild(block);
+    }
+    form.__ccVerifyDisabled = true;
+    setConfirmEnabled(form, true);
+  }
+
+  /* Inserted immediately. Waiting for the status probe first is what made the
+     pill and the inputs appear a second late; the probe only decides a state
+     that can be corrected afterwards. */
+  function ensureVerifyBlock(form) {
+    if (!form.querySelector('input[name="email"]') || form.__ccVerifyDisabled) {
+      return;
+    }
+    var block = form.querySelector('.cc-verify');
+    if (block) {
+      updateTag(form, block.dataset.state === 'verified' ? 'verified' : 'unverified');
+      refreshVerifyStatus(form, block, false);
+      return;
+    }
+    createVerifyBlock(form);
+  }
+
+  function createVerifyBlock(form) {
+    if (form.querySelector('.cc-verify') || form.__ccVerifyDisabled) {
+      return;
+    }
+    var block = document.createElement('div');
+    block.className = 'cc-verify';
+    block.dataset.state = 'idle';
+    block.innerHTML =
+      '<div class="cc-verify-row">'
+      + '<input class="cc-verify-input" type="text" inputmode="numeric" autocomplete="one-time-code"'
+      + ' maxlength="6" placeholder="6 位验证码" aria-label="邮箱验证码">'
+      + '<button type="button" class="cc-verify-send">发送验证码</button>'
+      + '</div>'
+      + '<button type="button" class="cc-verify-submit">验证邮箱</button>'
+      + '<p class="cc-verify-hint" data-cc-verify-hint>'
+      + '填写邮箱后点「发送验证码」，收到验证码后点「验证邮箱」。</p>';
+    var actions = form.querySelector('.comment-next-identity-form-actions');
+    form.insertBefore(block, actions || null);
+    /* Locked from the first paint: the probe below only unlocks it. */
+    setConfirmEnabled(form, false);
+    updateTag(form, 'unverified');
+
+    var send = block.querySelector('.cc-verify-send');
+    if (send) {
+      send.addEventListener('click', function () {
+        sendVerifyCode(form, block);
+      });
+    }
+    var submit = block.querySelector('.cc-verify-submit');
+    if (submit) {
+      submit.addEventListener('click', function () {
+        checkVerifyCode(form, block);
+      });
+    }
+    var codeInput = block.querySelector('.cc-verify-input');
+    if (codeInput) {
+      codeInput.addEventListener('input', function () {
+        codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
+      });
+      codeInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          checkVerifyCode(form, block);
+        }
+      });
+    }
+    var emailInput = form.querySelector('input[name="email"]');
+    if (emailInput) {
+      emailInput.addEventListener('change', function () {
+        resetVerifyBlock(form, block);
+        refreshVerifyStatus(form, block, true);
+      });
+      emailInput.addEventListener('blur', function () {
+        refreshVerifyStatus(form, block, false);
+      });
+    }
+    refreshVerifyStatus(form, block, true);
+  }
+
+  function renameText(node, from, to) {
+    if (node && node.textContent.trim() === from) {
+      node.textContent = to;
+    }
+  }
+
+  function decorateIdentity(root) {
+    var choices = root.querySelectorAll('.comment-next-identity-choice span');
+    for (var i = 0; i < choices.length; i++) {
+      renameText(choices[i], '游客评论', '访客评论');
+    }
+    renameText(root.querySelector('.comment-next-identity-header h2'), '游客资料', '访客资料');
+    var form = root.querySelector('.comment-next-identity-form');
+    if (form) {
+      ensureVerifyBlock(form);
+    }
   }
 
   /* The compact report layout hides the per-reason description; keep it as the
@@ -1564,6 +2192,8 @@
 
   function scan() {
     decorateReportDialog();
+    /* Covers the case where the dialog is portaled outside the widget. */
+    decorateIdentity(document);
     var hosts = document.querySelectorAll(HOST_SELECTOR);
     for (var i = 0; i < hosts.length; i++) {
       inject(hosts[i]);
